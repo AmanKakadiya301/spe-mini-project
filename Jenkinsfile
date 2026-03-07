@@ -26,6 +26,7 @@ pipeline {
                 sh 'docker build -t amankakadiya301/scientific-calculator:latest .'
             }
         }
+
         
         stage('Push Docker Image') {
             steps {
