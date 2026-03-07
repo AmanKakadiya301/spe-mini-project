@@ -23,13 +23,24 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t scientific-calculator .'
+                sh 'docker build -t amankakadiya301/scientific-calculator .'
             }
         }
-
-        stage('Run Docker Container') {
+        
+        stage('Push Docker Image') {
             steps {
-                sh 'docker run -d -p 8081:8080 scientific-calculator'
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+        
+                    sh '''
+                    echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+                    docker push amankakadiya301/scientific-calculator:latest
+                    docker logout
+                    '''
+                }
             }
         }
     }
