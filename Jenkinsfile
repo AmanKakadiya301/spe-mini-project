@@ -27,7 +27,6 @@ pipeline {
             }
         }
 
-        
         stage('Push Docker Image') {
             steps {
                 withCredentials([usernamePassword(
@@ -35,7 +34,7 @@ pipeline {
                     usernameVariable: 'DOCKER_USER',
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
-        
+
                     sh '''
                     echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
                     docker push amankakadiya301/scientific-calculator:latest
@@ -44,46 +43,57 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy with Ansible') {
+            steps {
+                sh '''
+                ansible-playbook deploy.yml -i inventory.ini
+                '''
+            }
+        }
     }
 
     post {
-    success {
-        mail to: "kakadiyaaman2004@gmail.com",
-             subject: "SUCCESS: Scientific Calculator CI Pipeline",
-             body: """
+        success {
+            mail to: "kakadiyaaman2004@gmail.com",
+            subject: "SUCCESS: Scientific Calculator CI/CD Pipeline",
+            body: """
 
-The Jenkins CI pipeline for the Scientific Calculator project has completed successfully.
+The Jenkins CI/CD pipeline completed successfully.
 
-Build Details:
-Job Name      : ${env.JOB_NAME}
-Build Number  : ${env.BUILD_NUMBER}
-Build Status  : SUCCESS
-Build URL     : ${env.BUILD_URL}
+Project: Scientific Calculator
 
-All automated unit tests passed and the latest code from the GitHub repository has been validated.
+Job Name: ${env.JOB_NAME}
+Build Number: ${env.BUILD_NUMBER}
+Status: SUCCESS
 
-You can view the full build logs and test execution details at the link above.
+Docker image built and pushed successfully.
+Application deployed using Ansible.
 
-"""
-    }
-
-    failure {
-        mail to: "kakadiyaaman2004@gmail.com",
-             subject: "FAILURE: Scientific Calculator CI Pipeline",
-             body: """
-
-The Jenkins CI pipeline for the Scientific Calculator project has FAILED.
-
-Build Details:
-Job Name      : ${env.JOB_NAME}
-Build Number  : ${env.BUILD_NUMBER}
-Build Status  : FAILURE
-Build URL     : ${env.BUILD_URL}
-
-One or more stages in the pipeline failed during execution.
-Please review the console output at the link above to identify the cause of the failure.
+Build Logs:
+${env.BUILD_URL}
 
 """
+        }
+
+        failure {
+            mail to: "kakadiyaaman2004@gmail.com",
+            subject: "FAILURE: Scientific Calculator CI/CD Pipeline",
+            body: """
+
+The Jenkins CI/CD pipeline has FAILED.
+
+Project: Scientific Calculator
+
+Job Name: ${env.JOB_NAME}
+Build Number: ${env.BUILD_NUMBER}
+Status: FAILURE
+
+Please check the Jenkins console output:
+
+${env.BUILD_URL}
+
+"""
+        }
     }
-}
 }
