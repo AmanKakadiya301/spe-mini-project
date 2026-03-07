@@ -49,13 +49,14 @@ public class App {
             System.out.println("4. Power");
             System.out.println("5. Exit");
 
-            System.out.print("Enter your choice: ");
 
+            System.out.print("Enter your choice: ");
+            
             while (!sc.hasNextInt()) {
                 try {
-                    Thread.sleep(2000);
+                    Thread.sleep(2000);   // wait quietly
                 } catch (InterruptedException e) {
-                    // ignore
+                    Thread.currentThread().interrupt();
                 }
             }
             
