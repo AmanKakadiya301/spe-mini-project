@@ -3,7 +3,7 @@ package com.example.spe_mini_project;
 import java.util.Scanner;
 
 public class App {
-
+    
     public static double squareRoot(double x) {
         if (x < 0) {
             throw new IllegalArgumentException("Cannot compute square root of negative number");
@@ -43,7 +43,7 @@ public class App {
         while (true) {
 
             System.out.println("\n===== Scientific Calculator =====");
-            System.out.println("1. Square Root");
+            System.out.println("1. Square-Root");
             System.out.println("2. Factorial");
             System.out.println("3. Natural Log");
             System.out.println("4. Power");
