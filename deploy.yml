@@ -26,7 +26,7 @@
     - name: Run container
       docker_container:
         name: calculator
-        image: amankakadiya301/scientific-calculator
+        image: amankakadiya301/scientific-calculator:latest
         state: started
         tty: true
         stdin_open: true
