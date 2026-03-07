@@ -23,7 +23,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t amankakadiya301/scientific-calculator .'
+                sh 'docker build -t amankakadiya301/scientific-calculator:latest .'
             }
         }
         
