@@ -1,100 +1,73 @@
 pipeline {
-
     agent any
-
-    environment {
-        IMAGE_NAME = "scientific-calculator"
-        CONTAINER_NAME = "calculator-container"
-    }
-
-    tools {
-        maven 'Maven'
-        jdk 'JDK17'
-    }
 
     stages {
 
-        stage('Checkout Code') {
+        stage('Clone Repository') {
             steps {
-                echo "Cloning repository from GitHub..."
-                git branch: 'main',
-                url: 'https://github.com/AmanKakadiya301/spe-mini-project.git'
+                git branch: 'main', url: 'https://github.com/AmanKakadiya301/spe-mini-project.git'
             }
         }
 
-        stage('Verify Environment') {
+        stage('Build Maven Project') {
             steps {
-                sh 'java -version'
-                sh 'mvn -version'
-                sh 'docker --version'
-            }
-        }
-
-        stage('Clean Workspace') {
-            steps {
-                echo "Cleaning old builds..."
-                sh 'mvn clean'
-            }
-        }
-
-        stage('Compile Project') {
-            steps {
-                echo "Compiling Java project..."
-                sh 'mvn compile'
+                sh 'mvn clean package'
             }
         }
 
         stage('Run Unit Tests') {
             steps {
-                echo "Running JUnit tests..."
                 sh 'mvn test'
-            }
-        }
-
-        stage('Package Application') {
-            steps {
-                echo "Packaging JAR file..."
-                sh 'mvn package'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                echo "Building Docker image..."
-                sh 'docker build -t $IMAGE_NAME .'
+                sh 'docker build -t scientific-calculator .'
             }
         }
 
-        stage('Stop Previous Container') {
+        stage('Run Docker Container') {
             steps {
-                echo "Stopping existing container if running..."
-                sh 'docker stop $CONTAINER_NAME || true'
-                sh 'docker rm $CONTAINER_NAME || true'
+                sh 'docker run -d -p 8081:8080 scientific-calculator'
             }
         }
-
-        stage('Deploy Container') {
-            steps {
-                echo "Deploying new Docker container..."
-                sh 'docker run -d --name $CONTAINER_NAME $IMAGE_NAME'
-            }
-        }
-
     }
 
     post {
 
         success {
-            echo "Pipeline executed successfully!"
+            emailext(
+                subject: "SUCCESS: Jenkins Build - Scientific Calculator",
+                body: """
+                The Jenkins pipeline completed successfully.
+
+                Project: Scientific Calculator
+                Build Number: ${BUILD_NUMBER}
+                Job Name: ${JOB_NAME}
+
+                View Build Logs:
+                ${BUILD_URL}
+                """,
+                to: "kakadiyaaman2004@gmail.com"
+            )
         }
 
         failure {
-            echo "Pipeline failed. Check logs."
-        }
+            emailext(
+                subject: "FAILURE: Jenkins Build - Scientific Calculator",
+                body: """
+                The Jenkins pipeline has FAILED.
 
-        always {
-            echo "Pipeline finished."
+                Project: Scientific Calculator
+                Build Number: ${BUILD_NUMBER}
+                Job Name: ${JOB_NAME}
+
+                Check the console logs:
+                ${BUILD_URL}
+                """,
+                to: "kakadiyaaman2004@gmail.com"
+            )
         }
     }
-
 }
