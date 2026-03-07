@@ -35,39 +35,43 @@ pipeline {
     }
 
     post {
+    success {
+        mail to: "kakadiyaaman2004@gmail.com",
+             subject: "SUCCESS: Scientific Calculator CI Pipeline",
+             body: """
 
-        success {
-            emailext(
-                subject: "SUCCESS: Jenkins Build - Scientific Calculator",
-                body: """
-                The Jenkins pipeline completed successfully.
+The Jenkins CI pipeline for the Scientific Calculator project has completed successfully.
 
-                Project: Scientific Calculator
-                Build Number: ${BUILD_NUMBER}
-                Job Name: ${JOB_NAME}
+Build Details:
+Job Name      : ${env.JOB_NAME}
+Build Number  : ${env.BUILD_NUMBER}
+Build Status  : SUCCESS
+Build URL     : ${env.BUILD_URL}
 
-                View Build Logs:
-                ${BUILD_URL}
-                """,
-                to: "kakadiyaaman2004@gmail.com"
-            )
-        }
+All automated unit tests passed and the latest code from the GitHub repository has been validated.
 
-        failure {
-            emailext(
-                subject: "FAILURE: Jenkins Build - Scientific Calculator",
-                body: """
-                The Jenkins pipeline has FAILED.
+You can view the full build logs and test execution details at the link above.
 
-                Project: Scientific Calculator
-                Build Number: ${BUILD_NUMBER}
-                Job Name: ${JOB_NAME}
-
-                Check the console logs:
-                ${BUILD_URL}
-                """,
-                to: "kakadiyaaman2004@gmail.com"
-            )
-        }
+"""
     }
+
+    failure {
+        mail to: "kakadiyaaman2004@gmail.com",
+             subject: "FAILURE: Scientific Calculator CI Pipeline",
+             body: """
+
+The Jenkins CI pipeline for the Scientific Calculator project has FAILED.
+
+Build Details:
+Job Name      : ${env.JOB_NAME}
+Build Number  : ${env.BUILD_NUMBER}
+Build Status  : FAILURE
+Build URL     : ${env.BUILD_URL}
+
+One or more stages in the pipeline failed during execution.
+Please review the console output at the link above to identify the cause of the failure.
+
+"""
+    }
+}
 }
