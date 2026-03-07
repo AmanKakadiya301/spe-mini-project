@@ -17,7 +17,12 @@
       docker_image:
         name: amankakadiya301/scientific-calculator
         source: pull
-
+        
+    - name: Remove old container
+      docker_container:
+        name: calculator
+        state: absent
+        
     - name: Run container
       docker_container:
         name: calculator
@@ -25,6 +30,7 @@
         state: started
         tty: true
         interactive: true
+        detach: true
         ports:
           - "8081:8080"
   
