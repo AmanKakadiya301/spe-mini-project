@@ -52,13 +52,14 @@ public class App {
 
             System.out.print("Enter your choice: ");
             
-            while (!sc.hasNextInt()) {
-                try {
-                    Thread.sleep(2000);   // wait quietly
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
-            }
+            // while (!sc.hasNextInt()) {
+            //     try {
+            //         Thread.sleep(2000);   // wait quietly
+            //     } catch (InterruptedException e) {
+            //         Thread.currentThread().interrupt();
+            //     }
+            // }
+            System.out.flush();
             
             int choice = sc.nextInt();
 
