@@ -15,7 +15,7 @@
 
     - name: Pull Docker image
       docker_image:
-        name: amankakadiya301/scientific-calculator
+        name: amankakadiya301/scientific-calculator:latest
         source: pull
         
     - name: Remove old container
