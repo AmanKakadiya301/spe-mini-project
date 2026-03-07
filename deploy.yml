@@ -23,5 +23,9 @@
         name: calculator
         image: amankakadiya301/scientific-calculator
         state: started
+        tty: true
+        interactive: true
         ports:
           - "8081:8080"
+  
+    
