@@ -50,6 +50,15 @@ public class App {
             System.out.println("5. Exit");
 
             System.out.print("Enter your choice: ");
+
+            while (!sc.hasNextInt()) {
+                try {
+                    Thread.sleep(2000);
+                } catch (InterruptedException e) {
+                    // ignore
+                }
+            }
+            
             int choice = sc.nextInt();
 
             switch (choice) {
