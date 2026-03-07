@@ -29,9 +29,7 @@
         image: amankakadiya301/scientific-calculator
         state: started
         tty: true
-        interactive: true
+        stdin_open: true
         detach: true
-        ports:
-          - "8081:8080"
   
     
